@@ -1,0 +1,60 @@
+{
+  "data": {
+    "raw_sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da",
+    "n_questions": 17751,
+    "n_concepts": 123,
+    "max_concepts": 4,
+    "max_length": 200,
+    "split_seed": 1024,
+    "pykt_commit": "ccbaf37b07e3e7ff7b2415475b2faacb967d54ea",
+    "dev": {
+      "students": 3082,
+      "sequences": 3580,
+      "predictions": 225879,
+      "sha256": "9c7a3ebcf078cacaf044093ef0320c6bcec3e02609bd44df1658aed8c11b0c8f"
+    },
+    "test": {
+      "students": 770,
+      "sequences": 874,
+      "predictions": 52272,
+      "sha256": "d003cbb9b432453299658e723e7038acb5ceba4019c838d6d1465b7b176c124c"
+    }
+  },
+  "methods": [
+    {
+      "name": "KTST (mean)",
+      "validation_auc": 0.7897655558835714,
+      "test_auc": 0.7972180328749728
+    },
+    {
+      "name": "AKT",
+      "validation_auc": 0.7839657577343291,
+      "test_auc": 0.7901146986947356
+    },
+    {
+      "name": "DisKT",
+      "validation_auc": 0.7754901865198229,
+      "test_auc": 0.785054549011879
+    },
+    {
+      "name": "DenoiseKT",
+      "validation_auc": 0.7731462564420936,
+      "test_auc": 0.7824999654191842
+    },
+    {
+      "name": "Best-LR",
+      "validation_auc": 0.7681425991274073,
+      "test_auc": 0.77962344511
+    },
+    {
+      "name": "FoLiBiKT",
+      "validation_auc": 0.7636230565892248,
+      "test_auc": 0.7721896982413463
+    },
+    {
+      "name": "QIKT",
+      "validation_auc": 0.7638374610353156,
+      "test_auc": 0.7721350898493913
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[project]
+name = "autoresearch-assist09"
+version = "0.1.0"
+description = "Validation-driven knowledge tracing experiments on ASSISTments 2009"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy==2.1.1",
+    "pandas==2.2.3",
+    "scipy==1.14.1",
+    "scikit-learn==1.5.2",
+    "requests==2.31.0",
+    "threadpoolctl==3.5.0",
+    "matplotlib==3.9.2",
+]
+
+[project.optional-dependencies]
+baselines = ["torch==2.6.0"]
+
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []

@@ -1,0 +1,147 @@
+[
+  {
+    "source_file": "reproduce_65.yaml",
+    "model": {
+      "d_model": 128,
+      "nhead_tf": 8,
+      "nhead_agg": 4,
+      "num_layers_tf_dec": 6,
+      "num_layers_tf_enc": 2,
+      "num_layers_agg": 2,
+      "dim_feedforward": 512,
+      "dropout": 0.05,
+      "dim_classifier": 256,
+      "aggregation": "q_mean_c",
+      "use_bias_emb": true,
+      "use_zero_init": true,
+      "use_decoder_only": false,
+      "attn_variant": "learnable_alibi_monotonic_q_k"
+    },
+    "optimizer": {
+      "lr": 5e-05,
+      "weight_decay": 5e-05,
+      "theta_lr": 0.001
+    },
+    "seed": 33,
+    "batch_size": 128,
+    "patience": 10,
+    "max_epochs": 200,
+    "clip": 1.0
+  },
+  {
+    "source_file": "reproduce_66.yaml",
+    "model": {
+      "d_model": 128,
+      "nhead_tf": 4,
+      "nhead_agg": 4,
+      "num_layers_tf_dec": 5,
+      "num_layers_tf_enc": 5,
+      "num_layers_agg": 2,
+      "dim_feedforward": 512,
+      "dropout": 0.1,
+      "dim_classifier": 256,
+      "aggregation": "q_mean_c",
+      "use_bias_emb": true,
+      "use_zero_init": true,
+      "use_decoder_only": false,
+      "attn_variant": "learnable_alibi_monotonic_q_k"
+    },
+    "optimizer": {
+      "lr": 5e-05,
+      "weight_decay": 5e-05,
+      "theta_lr": 0.001
+    },
+    "seed": 96,
+    "batch_size": 128,
+    "patience": 10,
+    "max_epochs": 200,
+    "clip": 1.0
+  },
+  {
+    "source_file": "reproduce_67.yaml",
+    "model": {
+      "d_model": 128,
+      "nhead_tf": 8,
+      "nhead_agg": 4,
+      "num_layers_tf_dec": 8,
+      "num_layers_tf_enc": 4,
+      "num_layers_agg": 2,
+      "dim_feedforward": 512,
+      "dropout": 0.15,
+      "dim_classifier": 256,
+      "aggregation": "q_mean_c",
+      "use_bias_emb": true,
+      "use_zero_init": true,
+      "use_decoder_only": false,
+      "attn_variant": "learnable_alibi_monotonic_q_k"
+    },
+    "optimizer": {
+      "lr": 5e-05,
+      "weight_decay": 5e-05,
+      "theta_lr": 0.001
+    },
+    "seed": 74,
+    "batch_size": 128,
+    "patience": 10,
+    "max_epochs": 200,
+    "clip": 1.0
+  },
+  {
+    "source_file": "reproduce_68.yaml",
+    "model": {
+      "d_model": 128,
+      "nhead_tf": 8,
+      "nhead_agg": 4,
+      "num_layers_tf_dec": 5,
+      "num_layers_tf_enc": 3,
+      "num_layers_agg": 2,
+      "dim_feedforward": 512,
+      "dropout": 0.15,
+      "dim_classifier": 128,
+      "aggregation": "q_mean_c",
+      "use_bias_emb": true,
+      "use_zero_init": true,
+      "use_decoder_only": false,
+      "attn_variant": "learnable_alibi_monotonic_q_k"
+    },
+    "optimizer": {
+      "lr": 5e-05,
+      "weight_decay": 5e-05,
+      "theta_lr": 0.001
+    },
+    "seed": 95,
+    "batch_size": 128,
+    "patience": 10,
+    "max_epochs": 200,
+    "clip": 1.0
+  },
+  {
+    "source_file": "reproduce_69.yaml",
+    "model": {
+      "d_model": 128,
+      "nhead_tf": 8,
+      "nhead_agg": 4,
+      "num_layers_tf_dec": 5,
+      "num_layers_tf_enc": 1,
+      "num_layers_agg": 2,
+      "dim_feedforward": 256,
+      "dropout": 0.1,
+      "dim_classifier": 128,
+      "aggregation": "q_mean_c",
+      "use_bias_emb": true,
+      "use_zero_init": true,
+      "use_decoder_only": false,
+      "attn_variant": "learnable_alibi_monotonic_q_k"
+    },
+    "optimizer": {
+      "lr": 5e-05,
+      "weight_decay": 5e-05,
+      "theta_lr": 0.001
+    },
+    "seed": 26,
+    "batch_size": 128,
+    "patience": 10,
+    "max_epochs": 200,
+    "clip": 1.0
+  }
+]

@@ -1,0 +1,42 @@
+# Local credentials and machine-specific configuration
+.env*
+*.env
+*.env.*
+*.pem
+*.key
+credentials*.json
+secrets*.json
+.netrc
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# Raw records, locally prepared splits, predictions, and experiment outputs
+/data/
+runs/
+*.csv
+*.npz
+*.npy
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.ckpt
+*.log
+*.bundle
+*.tsv
+*.zip
+
+# Python build products and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/

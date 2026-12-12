@@ -1,0 +1,6 @@
+{
+  "plugins": [
+    {"name": "example_notes", "options": {"note": "State one testable hypothesis."}},
+    {"name": "example_folds"}
+  ]
+}

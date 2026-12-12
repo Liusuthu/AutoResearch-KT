@@ -1,0 +1,631 @@
+[
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 100,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.08,
+          "min_samples_leaf": 40,
+          "l2_regularization": 5
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "ability_x_skill": "ability * skill_rate"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 100,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.08,
+          "min_samples_leaf": 40,
+          "l2_regularization": 5
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "ability_x_skill": "ability * skill_rate",
+      "ability_x_qid": "ability * qid_rate",
+      "recent_x_qid": "recent3 * qid_rate",
+      "skill_x_qid": "skill_rate * qid_rate"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 100,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.08,
+          "min_samples_leaf": 40,
+          "l2_regularization": 5
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_wins",
+      "skill_recent",
+      "skill_last",
+      "skill_gap",
+      "item_rate",
+      "item_attempts",
+      "qid_rate",
+      "qid_support",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills",
+      "attempts",
+      "wins"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "skill_recent_diff": "skill_recent - skill_rate",
+      "skill_recent_ratio": "skill_recent / maximum(skill_rate, 0.01)",
+      "gap_x_recent": "gap_inv * recent3",
+      "skill_last_diff": "skill_last - skill_rate",
+      "item_x_skill": "item_rate * skill_rate",
+      "qid_x_ability": "qid_rate * ability"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 120,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.07,
+          "min_samples_leaf": 40,
+          "l2_regularization": 5,
+          "max_depth": 6
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_wins",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "skill_recent_diff": "skill_recent - skill_rate",
+      "skill_conf_x_recent": "skill_conf * skill_recent",
+      "item_x_skill": "item_rate * skill_rate",
+      "gap_x_recent": "gap_inv * recent3",
+      "streak_x_skill": "streak_clip * skill_rate"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 120,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.07,
+          "min_samples_leaf": 50,
+          "l2_regularization": 5,
+          "max_bins": 64
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_wins",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "skill_recent_diff": "skill_recent - skill_rate",
+      "skill_conf_x_recent": "skill_conf * skill_recent",
+      "item_x_skill": "item_rate * skill_rate",
+      "gap_x_recent": "gap_inv * recent3",
+      "streak_x_skill": "streak_clip * skill_rate",
+      "ability_minus_qid": "ability - qid_rate",
+      "skill_minus_qid": "skill_rate - qid_rate",
+      "overall_minus_qid": "overall_rate - qid_rate",
+      "match_x_recent": "(ability - qid_rate) * recent3",
+      "skill_match_x_streak": "(skill_rate - qid_rate) * streak_clip",
+      "qid_inv": "1.0 / (1.0 + qid_rate)"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 120,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.07,
+          "min_samples_leaf": 50,
+          "l2_regularization": 5,
+          "max_bins": 64
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_wins",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "skill_recent_diff": "skill_recent - skill_rate",
+      "skill_conf_x_recent": "skill_conf * skill_recent",
+      "item_x_skill": "item_rate * skill_rate",
+      "gap_x_recent": "gap_inv * recent3",
+      "streak_x_skill": "streak_clip * skill_rate"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 120,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.07,
+          "min_samples_leaf": 50,
+          "l2_regularization": 5,
+          "max_bins": 64
+        }
+      },
+      {
+        "type": "logit",
+        "weight": 0.5,
+        "params": {
+          "C": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_wins",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "skill_recent_diff": "skill_recent - skill_rate",
+      "skill_conf_x_recent": "skill_conf * skill_recent",
+      "item_x_skill": "item_rate * skill_rate",
+      "gap_x_recent": "gap_inv * recent3",
+      "streak_x_skill": "streak_clip * skill_rate",
+      "overall_minus_qid": "clip(overall_rate - qid_rate, -1, 1)",
+      "skill_minus_qid": "clip(skill_win_rate - qid_rate, -1, 1)",
+      "overall_x_qid": "overall_rate * qid_rate",
+      "skill_rate_x_qid": "skill_rate * qid_rate",
+      "recent_x_qid": "recent3 * qid_rate",
+      "gap_x_qid": "gap_inv * qid_rate",
+      "streak_x_qid": "streak_clip * qid_rate",
+      "skill_gap_x_qid": "clip(skill_gap, 0, 50) * qid_rate",
+      "same_skill_x_skill": "same_skill * skill_rate",
+      "n_skills_x_qid": "n_skills * qid_rate"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 120,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.07,
+          "min_samples_leaf": 50,
+          "l2_regularization": 5,
+          "max_bins": 64
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_wins",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "skill_recent_diff": "skill_recent - skill_rate",
+      "skill_conf_x_recent": "skill_conf * skill_recent",
+      "item_x_skill": "item_rate * skill_rate",
+      "gap_x_recent": "gap_inv * recent3",
+      "streak_x_skill": "streak_clip * skill_rate",
+      "overall_minus_qid": "clip(overall_rate - qid_rate, -1, 1)",
+      "skill_minus_qid": "clip(skill_win_rate - qid_rate, -1, 1)",
+      "overall_x_qid": "overall_rate * qid_rate",
+      "skill_rate_x_qid": "skill_rate * qid_rate",
+      "recent_x_qid": "recent3 * qid_rate",
+      "gap_x_qid": "gap_inv * qid_rate",
+      "streak_x_qid": "streak_clip * qid_rate",
+      "skill_gap_x_qid": "clip(skill_gap, 0, 50) * qid_rate",
+      "same_skill_x_skill": "same_skill * skill_rate",
+      "n_skills_x_qid": "n_skills * qid_rate",
+      "skill_conf_x_recent_diff": "skill_conf * clip(skill_recent_diff, -1, 1)",
+      "item_conf_x_skill_conf": "item_conf * skill_conf"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 140,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.06,
+          "min_samples_leaf": 60,
+          "l2_regularization": 8,
+          "max_bins": 64
+        }
+      }
+    ]
+  },
+  {
+    "use": [
+      "ability",
+      "recent3",
+      "recent10",
+      "streak",
+      "skill_rate",
+      "skill_attempts",
+      "skill_wins",
+      "skill_recent",
+      "skill_last",
+      "qid_rate",
+      "qid_support",
+      "item_rate",
+      "item_attempts",
+      "skill_gap",
+      "attempts",
+      "wins",
+      "skill_set_rate",
+      "skill_set_support",
+      "transition_rate",
+      "transition_support",
+      "after_result_rate",
+      "after_result_support",
+      "same_skill",
+      "n_skills"
+    ],
+    "derive": {
+      "recent_diff": "recent3 - recent10",
+      "streak_clip": "clip(streak, -5, 5)",
+      "skill_win_rate": "skill_wins / maximum(skill_attempts, 1)",
+      "overall_rate": "wins / maximum(attempts, 1)",
+      "skill_conf": "skill_rate * log1p(skill_attempts)",
+      "item_conf": "item_rate * log1p(item_attempts)",
+      "gap_inv": "1.0 / (1.0 + skill_gap)",
+      "qid_conf": "qid_rate * log1p(qid_support)",
+      "skill_set_conf": "skill_set_rate * log1p(skill_set_support)",
+      "trans_conf": "transition_rate * log1p(transition_support)",
+      "after_conf": "after_result_rate * log1p(after_result_support)",
+      "skill_x_recent": "skill_rate * recent3",
+      "skill_recent_diff": "skill_recent - skill_rate",
+      "skill_conf_x_recent": "skill_conf * skill_recent",
+      "item_x_skill": "item_rate * skill_rate",
+      "gap_x_recent": "gap_inv * recent3",
+      "streak_x_skill": "streak_clip * skill_rate",
+      "overall_minus_qid": "clip(overall_rate - qid_rate, -1, 1)",
+      "skill_minus_qid": "clip(skill_win_rate - qid_rate, -1, 1)",
+      "overall_x_qid": "overall_rate * qid_rate",
+      "skill_rate_x_qid": "skill_rate * qid_rate",
+      "recent_x_qid": "recent3 * qid_rate",
+      "gap_x_qid": "gap_inv * qid_rate",
+      "streak_x_qid": "streak_clip * qid_rate",
+      "skill_gap_x_qid": "clip(skill_gap, 0, 50) * qid_rate",
+      "same_skill_x_skill": "same_skill * skill_rate",
+      "n_skills_x_qid": "n_skills * qid_rate",
+      "skill_conf_x_recent_diff": "skill_conf * clip(skill_recent_diff, -1, 1)",
+      "item_conf_x_skill_conf": "item_conf * skill_conf"
+    },
+    "models": [
+      {
+        "type": "hist",
+        "weight": 1,
+        "params": {
+          "max_iter": 180,
+          "max_leaf_nodes": 47,
+          "learning_rate": 0.045,
+          "min_samples_leaf": 40,
+          "l2_regularization": 15,
+          "max_bins": 128,
+          "max_depth": 8
+        }
+      }
+    ]
+  }
+]

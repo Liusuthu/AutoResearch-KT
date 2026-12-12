@@ -1,0 +1,7 @@
+# Pin line endings used by the reproducibility checks.
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+# Preserve formatting in third-party model source.
+baselines/denoisekt/network.py -whitespace
+baselines/qikt/reference.py -whitespace
