@@ -31,7 +31,11 @@ python -m experiments --run my-memory-smoke --rounds 2 --plugin my_memory --plug
 python verify_run.py runs/my-memory-smoke --validation-only
 ```
 
-检查 `runs/my-memory-smoke/round-02/prompt.json` 中的 `context.extensions.my_memory`。回放模块读取固定的候选配置，仍会训练、评分和执行选择。它适合验证输入、数据通路与续跑，无法衡量新提示对 LLM 决策的影响。自定义 `propose` 时请在自己的模块里模拟回答，避免与 `replay` 同时占用提案接口。主动调用 `chat` 的评审模块在回放中仍会请求模型。
+`--check` 会核对插件配置、接口参数和模块冲突。运行两轮后，可在 `runs/my-memory-smoke/round-02/prompt.json` 中检查 `context.extensions.my_memory`。
+
+回放时，`replay` 只固定每轮的初始提案。后续的 `review`、训练、评分和保留决策都会实际执行。例如，注册新特征后，可以用 `review` 把特征名加入 `proposal["recipe"]["use"]`，再从当轮的 `train.py` 核对模型使用的列。
+
+评估提示词或选父代的效果时，换用会读取这些信息的提案器。自定义 `propose` 和 `replay` 共用一个接口，只能选一个。评审插件主动调用 `chat` 时，回放也会请求模型。
 
 ## 单独实验和组合实验
 
@@ -93,6 +97,7 @@ python verify_run.py runs/team-v1 --refit
 
 - `state.round` 是将要评测的轮号，`state.rounds` 是总轮数。历史按轮号排序，包含第 0 轮。每项有 `round`、`parent`、`source`、`diff`、`hypothesis`、`status`、`auc`、`validation`、`seconds`、`usage` 和 `error`。失败轮的 `validation` 和 `auc` 是 `None`。
 - `state.incumbent` 是上轮结束后保留的方案，`state.parent` 是本轮修改的起点。调用 `choose_parent` 时二者先指向同一方案。选择不同父代后，默认提示会额外给出 `parent`，`change.diff` 和 Git 提交以该父代为准。
+- `state.parent.source` 是包含 `RECIPE = ...` 的 Python 源码。需要编辑父代配置时，先 `import ast`，再用 `ast.literal_eval(ast.parse(state.parent.source).body[0].value)` 取得字典。
 - 需要逐折反馈时，从 `state.incumbent.validation["folds"]` 或某一历史轮读取。自定义诊断由 `context` 选择要发给模型的摘要。保持每折输入顺序，特征只对当前行计算，避免跨行读取未来作答。插件作为受信任的本地 Python 运行，框架对 LLM 生成的配置采用受限表达式解析。
 - `chat(system, context, temperature=0.7, max_tokens=2500)` 返回文本。可用 `from experiments import parse_proposal` 解析最后一条结构化回复。提交格式为 `{"hypothesis": "...", "recipe": {"use": [...], "derive": {...}, "models": [...]}}`。格式无效可返回 `{"invalid": "原因"}`，该轮按失败计入预算。已返回的调用用量在 `proposal.json` 的 `calls` 和 `usage` 中汇总，网络重试不单独计数。
 - 特征接口返回 `{列名: 一维数组}`，与输入等长且元素有限。模型范围例如 `{"my_model": {"depth": [2, 8]}}`，构造器每次返回新实例，支持 `fit(X, y)` 和按 0、1 类顺序返回两列概率的 `predict_proba(X)`。完整示例见[合成数据测试](../tests/test_experiment_evaluation.py)。

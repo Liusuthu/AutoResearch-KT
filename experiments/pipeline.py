@@ -60,7 +60,20 @@ def load_plugin(spec):
     for first, second in (("feature_names", "features"), ("model_bounds", "estimator")):
         if (getattr(cls, first) is getattr(Plugin, first)) != (getattr(cls, second) is getattr(Plugin, second)):
             raise ValueError(f"{name}: implement both {first} and {second}")
-    return cls(name, deepcopy(options))
+    plugin = cls(name, deepcopy(options))
+    # The runner calls hooks positionally. Check the bound version so a
+    # missing self, argument or required keyword fails before training.
+    for hook, base in vars(Plugin).items():
+        if hook.startswith("_") or not inspect.isfunction(base) or getattr(cls, hook) is base:
+            continue
+        args = list(inspect.signature(base).parameters)[1:]
+        method = getattr(plugin, hook)
+        try:
+            inspect.signature(method).bind(*args)
+        except (TypeError, ValueError) as exc:
+            expected = f"{name}.{hook}({', '.join(args)})"
+            raise ValueError(f"Invalid plugin signature, expected {expected}: {exc}") from None
+    return plugin
 
 
 class Pipeline:
@@ -178,7 +191,7 @@ class Pipeline:
         if not isinstance(proposal, dict):
             raise ValueError("propose and review must return a proposal object")
         if "invalid" in proposal:
-            result = {"invalid": str(proposal["invalid"])[:320]}
+            result = {"invalid": str(proposal["invalid"])[:320] or "Invalid proposal"}
         elif isinstance(proposal.get("hypothesis"), str) and isinstance(proposal.get("recipe"), dict):
             result = {"hypothesis": proposal["hypothesis"][:1000], "recipe": proposal["recipe"]}
         else:

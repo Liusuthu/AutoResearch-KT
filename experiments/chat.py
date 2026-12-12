@@ -13,15 +13,32 @@ import research
 _CREDENTIAL = re.compile(r"ak_[a-zA-Z0-9]{16,}")
 
 
+def _valid_recipe(recipe):
+    """Reviewers need a complete recipe. The evaluator checks names and bounds."""
+    if not isinstance(recipe, dict) or set(recipe) != {"use", "derive", "models"}:
+        return False
+    use, derive, models = recipe["use"], recipe["derive"], recipe["models"]
+    return (
+        isinstance(use, list) and all(isinstance(name, str) for name in use)
+        and isinstance(derive, dict) and all(isinstance(expr, str) for expr in derive.values())
+        and isinstance(models, list) and 1 <= len(models) <= 3
+        and all(isinstance(model, dict) and isinstance(model.get("type"), str)
+                and type(model.get("weight")) in (int, float)
+                and isinstance(model.get("params"), dict) for model in models)
+    )
+
+
 def parse_proposal(content: str) -> dict:
-    """Extract only the fields that define a candidate, as in research.propose."""
+    """Reject malformed model replies before handing a proposal to reviewers."""
     if _CREDENTIAL.search(content):
         raise ValueError("Credential-like text in response")
     clean = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", content.strip())
     try:
         obj = json.loads(clean)
-        if not isinstance(obj["hypothesis"], str) or not isinstance(obj["recipe"], dict):
+        if not isinstance(obj["hypothesis"], str) or not _valid_recipe(obj["recipe"]):
             raise ValueError
+        # Python's decoder accepts NaN, Infinity and overflowing JSON numbers.
+        json.dumps(obj["recipe"], allow_nan=False)
     except (ValueError, TypeError, KeyError):
         return {"invalid": "LongCat returned an invalid structured proposal"}
     return {"hypothesis": obj["hypothesis"][:1000], "recipe": obj["recipe"]}

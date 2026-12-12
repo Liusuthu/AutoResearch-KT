@@ -35,7 +35,9 @@ class ChatTests(unittest.TestCase):
         self.chat = Chat("LongCat-2.5")
 
     def test_default_request_and_structured_proposal(self):
-        obj = {"hypothesis": "试" * 1024, "recipe": {"use": ["wins"]}, "extra": "discard"}
+        obj = {"hypothesis": "试" * 1024, "extra": "discard", "recipe": {
+            "use": ["wins"], "derive": {}, "models": [{"type": "hist", "weight": 1, "params": {}}],
+        }}
         content = f"```json\n{json.dumps(obj)}\n```"
         self.post.return_value = reply(content, id="request-1", model="served", usage={
             "total_tokens": 12, "prompt_tokens_details": {"cached_tokens": 4},

@@ -1,5 +1,5 @@
 """Round policies, plugin composition and recovery on a small development-only run."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 from pathlib import Path
@@ -13,6 +13,7 @@ import numpy as np
 from experiments import Plugin, Trial
 from experiments.pipeline import Pipeline, load_plugin
 from experiments.runner import execute
+from experiments import worker
 from ideas.replay import Idea as Replay
 import research
 from score import summarize
@@ -20,6 +21,26 @@ from verify_run import audit, AuditError
 
 
 class PipelineTests(unittest.TestCase):
+    def test_signature_check_validates_bound_positional_arguments(self):
+        specs = [{"name": "example_folds"}]
+        with patch("ideas.example_folds.Idea.accept", lambda self, state, validation: True):
+            with self.assertRaisesRegex(ValueError, r"example_folds.accept\(state, proposal, validation\)"):
+                Pipeline(specs)
+        with patch("ideas.example_folds.Idea.accept", lambda self, s, p, v, threshold=0: True):
+            Pipeline(specs)
+
+    def test_worker_stdout_contains_only_the_score(self):
+        def noisy_plugin():
+            print("diagnostic output")
+            return {"auc": .75}
+
+        stdout, stderr = StringIO(), StringIO()
+        with patch.object(worker, "_evaluate_run", side_effect=noisy_plugin):
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                worker.main()
+        self.assertEqual(json.loads(stdout.getvalue()), {"auc": .75})
+        self.assertIn("diagnostic output", stderr.getvalue())
+
     def test_order_namespaces_and_exclusive_hooks(self):
         class Append(Plugin):
             def context(self, state):
@@ -113,6 +134,32 @@ class ResumeTests(unittest.TestCase):
             self.run_search()
         self.assertEqual((self.run / "results.tsv").read_bytes(), before)
         self.assertEqual(research.git(self.run / "history.git", "rev-parse", "refs/heads/best"), winner)
+
+    def test_malformed_llm_reply_skips_review_and_resumes_without_repaying(self):
+        self.specs = [{"name": "example_folds"}]
+        recipe = {"use": ["ability"], "derive": {},
+                  "models": [{"type": "hist", "weight": 1, "params": {}}]}
+        bad = json.dumps({"hypothesis": "bad", "recipe": {}})
+        good = json.dumps({"hypothesis": "complete", "recipe": recipe})
+        overflow = good.replace('"weight": 1', '"weight": 1e1000')
+        self.score.side_effect = [self.metrics(.65), self.metrics(.66)]
+        with patch("experiments.chat.Chat.__call__", side_effect=[bad, overflow, good]) as chat:
+            with patch("ideas.example_folds.Idea.review", side_effect=lambda s, p, c: p) as review:
+                self.run_search()
+                self.run_search()
+        self.assertEqual(chat.call_count, 3)
+        self.assertEqual(review.call_count, 1)
+        self.assertEqual(self.score.call_count, 2)
+        for i in (1, 2):
+            row = research.read(self.run / f"round-{i:02d}/record.json")
+            self.assertEqual(row["status"], "crash")
+        self.assertEqual(audit(self.run, self.dev, validation_only=True)["selected"]["round"], 3)
+
+    def test_empty_rejection_message_still_leaves_an_auditable_round(self):
+        self.score.return_value = self.metrics(.65)
+        with patch.object(Replay, "propose", return_value={"invalid": ""}):
+            self.run_search()
+        self.assertEqual(audit(self.run, self.dev, validation_only=True)["selected"]["round"], 0)
 
     def test_explicit_parent_and_selection_policy_replayed_by_auditor(self):
         class Branch(Plugin):
