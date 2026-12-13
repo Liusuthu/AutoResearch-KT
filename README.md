@@ -4,6 +4,10 @@
 
 AutoResearch Agent 包含负责设计实验的 **LongCat** 和本地实验程序。LongCat 根据当前方案与验证反馈选择特征、模型和参数。本地程序训练候选、计算 ROC-AUC、决定保留或回退，最后生成曲线。开发新策略可以直接使用[七种基线的复测分数](baselines/scores.json)。
 
+📖 [项目指导手册（PDF）](docs/AutoResearch-Guidebook.pdf)
+
+手册介绍了知识追踪任务、基线实验结果、环境配置、AutoResearch 运行流程以及自定义改进模块的方法。
+
 ## 1. 安装与数据
 
 以下命令使用 Bash、Git 和 Python 3.12，在 Linux 或 WSL 下运行。默认实验使用 CPU。
